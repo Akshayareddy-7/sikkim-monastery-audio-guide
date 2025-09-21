@@ -1,0 +1,112 @@
+[
+  {
+    "id": "1",
+    "name": "Rumtek Monastery",
+    "description": "The largest and most significant monastery in Sikkim, also known as Dharma Chakra Centre. Built in the 1960s, it's the seat of the Karmapa lineage.",
+    "location": {
+      "latitude": 27.3389,
+      "longitude": 88.5351
+    },
+    "district": "East Sikkim",
+    "established": "1966",
+    "sect": "Kagyu",
+    "audioFile": "rumtek_audio.mp3",
+    "image": "rumtek.jpg",
+    "highlights": [
+      "Seat of the 16th Karmapa",
+      "Golden Stupa containing relics",
+      "Traditional Tibetan architecture",
+      "Beautiful murals and thangkas"
+    ],
+    "visitingHours": "6:00 AM - 6:00 PM",
+    "distanceFromGangtok": "23 km"
+  },
+  {
+    "id": "2",
+    "name": "Pemayangtse Monastery",
+    "description": "One of the oldest and most important monasteries in Sikkim, meaning 'Perfect Sublime Lotus'. Built in 1705 near Pelling.",
+    "location": {
+      "latitude": 27.2951,
+      "longitude": 88.2154
+    },
+    "district": "West Sikkim",
+    "established": "1705",
+    "sect": "Nyingma",
+    "audioFile": "pemayangtse_audio.mp3",
+    "image": "pemayangtse.jpg",
+    "highlights": [
+      "Premier monastery of Sikkim",
+      "Rare collection of religious art",
+      "Panoramic view of Kanchenjunga",
+      "Seven-story wooden sculpture"
+    ],
+    "visitingHours": "7:00 AM - 5:00 PM",
+    "distanceFromPelling": "5 km"
+  },
+  {
+    "id": "3",
+    "name": "Enchey Monastery",
+    "description": "Built in 1840, this monastery is famous for its annual Chaam dance during the Enchey Festival. Located on a hilltop in Gangtok.",
+    "location": {
+      "latitude": 27.3314,
+      "longitude": 88.6138
+    },
+    "district": "East Sikkim",
+    "established": "1840",
+    "sect": "Nyingma",
+    "audioFile": "enchey_audio.mp3",
+    "image": "enchey.jpg",
+    "highlights": [
+      "Famous for Chaam dance",
+      "Beautiful location in Gangtok",
+      "Traditional Buddhist architecture",
+      "Annual religious festivals"
+    ],
+    "visitingHours": "5:00 AM - 7:00 PM",
+    "distanceFromGangtok": "3 km"
+  },
+  {
+    "id": "4",
+    "name": "Tashiding Monastery",
+    "description": "Considered the holiest monastery in Sikkim, built in 1716 on the site consecrated by Guru Rinpoche. Located between Ratong and Rangeet rivers.",
+    "location": {
+      "latitude": 27.3167,
+      "longitude": 88.2833
+    },
+    "district": "West Sikkim",
+    "established": "1716",
+    "sect": "Nyingma",
+    "audioFile": "tashiding_audio.mp3",
+    "image": "tashiding.jpg",
+    "highlights": [
+      "Holiest monastery in Sikkim",
+      "Thongwa Rangdol chorten",
+      "Sacred location by Guru Rinpoche",
+      "Beautiful hilltop setting"
+    ],
+    "visitingHours": "6:00 AM - 6:00 PM",
+    "distanceFromYuksom": "8 km"
+  },
+  {
+    "id": "5",
+    "name": "Dubdi Monastery",
+    "description": "Established in 1701, one of the oldest monasteries in Sikkim belonging to the Nyingma sect. Perched at 6,900 meters altitude.",
+    "location": {
+      "latitude": 27.3615,
+      "longitude": 88.2377
+    },
+    "district": "West Sikkim",
+    "established": "1701",
+    "sect": "Nyingma",
+    "audioFile": "dubdi_audio.mp3",
+    "image": "dubdi.jpg",
+    "highlights": [
+      "One of the oldest monasteries",
+      "Statues of three lamas",
+      "Dense alpine forest setting",
+      "Two-story stone architecture"
+    ],
+    "visitingHours": "6:00 AM - 5:00 PM",
+    "distanceFromYuksom": "3 km"
+  }
+]
