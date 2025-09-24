@@ -1,8 +1,7 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Image } from 'react-native';
 import * as Speech from 'expo-speech';
 
-// Simple monastery data
 const monasteryData = [
   {
     id: '1',
@@ -11,7 +10,9 @@ const monasteryData = [
     district: 'East Sikkim',
     established: '1966',
     sect: 'Kagyu',
-    highlights: ['Seat of the 16th Karmapa', 'Golden Stupa containing relics', 'Traditional Tibetan architecture', 'Beautiful murals and thangkas']
+    highlights: ['Seat of the 16th Karmapa', 'Golden Stupa containing relics', 'Traditional Tibetan architecture', 'Beautiful murals and thangkas'],
+    image: require('./assets/images/rumtek.jpg'),
+    distanceText: '23 km from Gangtok'
   },
   {
     id: '2',
@@ -20,7 +21,9 @@ const monasteryData = [
     district: 'West Sikkim',
     established: '1705',
     sect: 'Nyingma',
-    highlights: ['Premier monastery of Sikkim', 'Rare collection of religious art', 'Panoramic view of Kanchenjunga', 'Seven-story wooden sculpture']
+    highlights: ['Premier monastery of Sikkim', 'Rare collection of religious art', 'Panoramic view of Kanchenjunga', 'Seven-story wooden sculpture'],
+    image: require('./assets/images/pemayangtse.jpg'),
+    distanceText: '5 km from Pelling'
   },
   {
     id: '3',
@@ -29,7 +32,9 @@ const monasteryData = [
     district: 'East Sikkim',
     established: '1840',
     sect: 'Nyingma',
-    highlights: ['Famous for Chaam dance', 'Beautiful location in Gangtok', 'Traditional Buddhist architecture', 'Annual religious festivals']
+    highlights: ['Famous for Chaam dance', 'Beautiful location in Gangtok', 'Traditional Buddhist architecture', 'Annual religious festivals'],
+    image: require('./assets/images/enchey.jpg'),
+    distanceText: '3 km from Gangtok'
   },
   {
     id: '4',
@@ -38,7 +43,9 @@ const monasteryData = [
     district: 'West Sikkim',
     established: '1716',
     sect: 'Nyingma',
-    highlights: ['Holiest monastery in Sikkim', 'Thongwa Rangdol chorten', 'Sacred location by Guru Rinpoche', 'Beautiful hilltop setting']
+    highlights: ['Holiest monastery in Sikkim', 'Thongwa Rangdol chorten', 'Sacred location by Guru Rinpoche', 'Beautiful hilltop setting'],
+    image: require('./assets/images/tashiding.jpg'),
+    distanceText: '8 km from Yuksom'
   },
   {
     id: '5',
@@ -47,7 +54,9 @@ const monasteryData = [
     district: 'West Sikkim',
     established: '1701',
     sect: 'Nyingma',
-    highlights: ['One of the oldest monasteries', 'Statues of three lamas', 'Dense alpine forest setting', 'Two-story stone architecture']
+    highlights: ['One of the oldest monasteries', 'Statues of three lamas', 'Dense alpine forest setting', 'Two-story stone architecture'],
+    image: require('./assets/images/dubdi.jpg'),
+    distanceText: '3 km from Yuksom'
   }
 ];
 
@@ -64,6 +73,8 @@ export default function App() {
     This monastery was established in ${monastery.established} and belongs to the ${monastery.sect} sect of Buddhism.
     
     Key highlights include: ${monastery.highlights.join(', ')}.
+    
+    The monastery is ${monastery.distanceText}.
     
     Take your time to explore this sacred space and experience the peaceful Buddhist atmosphere.`;
   };
@@ -107,15 +118,15 @@ export default function App() {
         <Text style={styles.subtitle}>AI-Generated Audio Tours</Text>
       </View>
 
-      {/* Monastery Selection */}
+      {/* Monastery Selection - Vertical Scrollable */}
       <View style={styles.monasterySelector}>
         <Text style={styles.sectionTitle}>Select Monastery:</Text>
         {monasteryData.map((monastery) => (
           <TouchableOpacity
             key={monastery.id}
             style={[
-              styles.monasteryButton,
-              currentMonastery.id === monastery.id && styles.selectedMonastery
+              styles.monasteryCard,
+              currentMonastery.id === monastery.id && styles.selectedCard
             ]}
             onPress={() => {
               Speech.stop();
@@ -123,12 +134,31 @@ export default function App() {
               setIsSpeaking(false);
             }}
           >
-            <Text style={styles.monasteryButtonText}>{monastery.name}</Text>
-            <Text style={styles.monasteryDetails}>
-              {monastery.district} • Est. {monastery.established}
-            </Text>
+            <Image source={monastery.image} style={styles.monasteryImage} />
+            <View style={styles.monasteryInfo}>
+              <Text style={styles.monasteryName}>{monastery.name}</Text>
+              <Text style={styles.monasteryDistance}>📍 {monastery.distanceText}</Text>
+              <Text style={styles.monasteryDetails}>
+                Est. {monastery.established} • {monastery.sect} • {monastery.district}
+              </Text>
+            </View>
           </TouchableOpacity>
         ))}
+      </View>
+
+      {/* Current Monastery Display */}
+      <View style={styles.currentMonasterySection}>
+        <Text style={styles.sectionTitle}>🎧 Now Playing:</Text>
+        <View style={styles.currentMonasteryCard}>
+          <Image source={currentMonastery.image} style={styles.currentMonasteryImage} />
+          <Text style={styles.currentMonasteryName}>{currentMonastery.name}</Text>
+          <Text style={styles.currentMonasteryLocation}>
+            📍 {currentMonastery.distanceText} • {currentMonastery.district}
+          </Text>
+          <Text style={styles.currentMonasteryDescription}>
+            {currentMonastery.description.substring(0, 150)}...
+          </Text>
+        </View>
       </View>
 
       {/* Audio Controls */}
@@ -181,12 +211,12 @@ export default function App() {
         )}
       </View>
 
-      {/* Preview */}
-      <View style={styles.preview}>
-        <Text style={styles.sectionTitle}>📖 What You'll Hear:</Text>
-        <Text style={styles.previewText}>
-          {generateAudioGuide(currentMonastery).substring(0, 200)}...
-        </Text>
+      {/* Highlights */}
+      <View style={styles.highlights}>
+        <Text style={styles.sectionTitle}>✨ Key Highlights:</Text>
+        {currentMonastery.highlights.map((highlight, index) => (
+          <Text key={index} style={styles.highlight}>• {highlight}</Text>
+        ))}
       </View>
     </ScrollView>
   );
@@ -222,33 +252,97 @@ const styles = StyleSheet.create({
     color: '#8B4513',
     marginBottom: 15,
   },
-  monasteryButton: {
+  // Vertical monastery cards
+  monasteryCard: {
     backgroundColor: '#FFFFFF',
-    padding: 15,
-    borderRadius: 10,
-    marginBottom: 10,
+    borderRadius: 15,
+    marginBottom: 15,
+    elevation: 3,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
     borderWidth: 2,
     borderColor: '#E8E8E8',
+    flexDirection: 'row',
+    overflow: 'hidden',
   },
-  selectedMonastery: {
+  selectedCard: {
     borderColor: '#8B4513',
     backgroundColor: '#F5F5DC',
   },
-  monasteryButtonText: {
-    fontSize: 16,
+  monasteryImage: {
+    width: 120,
+    height: 100,
+    resizeMode: 'cover',
+  },
+  monasteryInfo: {
+    flex: 1,
+    padding: 15,
+    justifyContent: 'center',
+  },
+  monasteryName: {
+    fontSize: 18,
     fontWeight: 'bold',
     color: '#8B4513',
+    marginBottom: 8,
+  },
+  monasteryDistance: {
+    fontSize: 16,
+    color: '#D4AF37',
+    fontWeight: '600',
+    marginBottom: 5,
   },
   monasteryDetails: {
+    fontSize: 13,
+    color: '#666',
+    lineHeight: 18,
+  },
+  currentMonasterySection: {
+    marginBottom: 30,
+  },
+  currentMonasteryCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 15,
+    padding: 20,
+    alignItems: 'center',
+    elevation: 4,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  currentMonasteryImage: {
+    width: 250,
+    height: 150,
+    borderRadius: 15,
+    marginBottom: 15,
+    resizeMode: 'cover',
+  },
+  currentMonasteryName: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#8B4513',
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  currentMonasteryLocation: {
+    fontSize: 16,
+    color: '#D4AF37',
+    fontWeight: '600',
+    marginBottom: 10,
+    textAlign: 'center',
+  },
+  currentMonasteryDescription: {
     fontSize: 14,
     color: '#666',
-    marginTop: 5,
+    textAlign: 'center',
+    lineHeight: 20,
   },
   audioControls: {
     backgroundColor: '#FFFFFF',
     padding: 20,
     borderRadius: 15,
     marginBottom: 30,
+    elevation: 2,
   },
   speedControl: {
     alignItems: 'center',
@@ -310,15 +404,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
-  preview: {
+  highlights: {
     backgroundColor: '#FFFFFF',
     padding: 20,
     borderRadius: 15,
     marginBottom: 30,
+    elevation: 2,
   },
-  previewText: {
-    fontSize: 13,
+  highlight: {
+    fontSize: 14,
     color: '#666',
-    lineHeight: 18,
+    marginBottom: 8,
+    lineHeight: 20,
   },
 });
